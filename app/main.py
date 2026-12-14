@@ -4,25 +4,32 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db
-from app.models.business import Business
-from app.models.product import Product
+from app.models import Business, Product
+from app.routes.business import router as business_router
 
 
+# Create database tables
+Base.metadata.create_all(bind=engine)
+
+
+# Initialise FastAPI application
 app = FastAPI(
     title="Naija SME Manager",
     description="A business management platform for Nigerian SMEs.",
-    version="0.2.0",
+    version="0.3.0",
 )
 
-# Create all tables
-Base.metadata.create_all(bind=engine)
+
+# Register business routes
+app.include_router(business_router)
+
 
 @app.get("/")
 def home():
     return {
         "message": "Welcome to Naija SME Manager!",
         "status": "running",
-        "version": "0.2.0"
+        "version": "0.3.0"
     }
 
 

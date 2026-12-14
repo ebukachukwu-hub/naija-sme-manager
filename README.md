@@ -55,6 +55,55 @@ Naija SME Manager is a business management platform designed to help Nigerian sm
 - Active status
 - Creation date
 
+
+## Business Registration API
+
+The platform now supports business registration through a REST API built with FastAPI.
+
+### Features
+
+- Register a business using its name, email and business type.
+- Validate submitted information using Pydantic.
+- Store business records in SQLite using SQLAlchemy.
+- Prevent duplicate business email registrations.
+- Return appropriate HTTP status codes for successful and invalid requests.
+
+### API Endpoint
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/businesses/` | Register a new business |
+
+### Response Codes
+
+| Status Code | Meaning |
+|---|---|
+| 201 | Business registered successfully |
+| 409 | Business email already exists |
+| 422 | Submitted information failed validation |
+
+### Automated Testing
+
+Automated tests are implemented using Pytest and FastAPI TestClient.
+
+Run the tests with:
+
+```powershell
+python -m pytest -v
+```
+
+Current test coverage includes:
+
+- Successful business registration.
+- Duplicate email rejection.
+- Invalid email rejection.
+- Business name validation.
+
+### Current Project Version
+
+0.3.0
+
+
 Business and Product models have a one-to-many relationship.
 
 ## Project Structure
